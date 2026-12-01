@@ -73,34 +73,49 @@
   p.lead { color: var(--ink); font-size: 1rem; }
   .placeholder { color: var(--muted); font-style: italic; }
 
-   /*B*/
- .projects-grid.tiles {
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 20px;
-}
-.project-card.tile {
-  padding: 0;
-  overflow: hidden;   /* clips the photo to the rounded corners */
-  display: flex;
-  flex-direction: column;
-}
-.project-card.tile img {
-  width: 100%;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-  display: block;
-  border-bottom: 1px solid var(--border);
-}
-.project-card.tile .tile-body { padding: 14px 16px 18px; }
-.project-card.tile .p-title {
-  font-family: "Space Grotesk", "Inter", sans-serif;
-  font-size: 1.1rem;
-  line-height: 1.3;
-  margin-bottom: 8px;
-}
-.project-card .p-dek { color: var(--muted); font-size: 0.9rem; margin: 6px 0 0; }
- /*B*/
-  
+  /* Article cards: base styles (needed by every card) */
+  .projects-grid {
+    display: grid;
+    gap: 14px;
+  }
+  .project-card {
+    display: block;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    text-decoration: none;
+    background: var(--panel);
+    transition: border-color .15s ease;
+  }
+
+  /* Option B: image-on-top grid */
+  .projects-grid.tiles {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .project-card.tile {
+    padding: 0;
+    overflow: hidden;   /* clips the photo to the rounded corners */
+    display: flex;
+    flex-direction: column;
+  }
+  .project-card.tile img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    display: block;
+    border-bottom: 1px solid var(--border);
+  }
+  .project-card.tile .tile-body { padding: 14px 16px 18px; }
+  .project-card.tile .p-title {
+    font-family: "Space Grotesk", "Inter", sans-serif;
+    font-size: 1.1rem;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .project-card .p-dek { color: var(--muted); font-size: 0.9rem; margin: 6px 0 0; }
+  /* End Option B */
+
   .project-card:hover { border-color: var(--accent); }
   .project-card .p-title { font-weight: 600; color: var(--ink); margin-bottom: 4px; }
   .project-card .p-desc { color: var(--muted); font-size: 0.9rem; }
@@ -164,31 +179,40 @@
         <p id="no-results" class="placeholder" hidden>No articles match that search.</p>
         <div class="projects-grid tiles">
 
-  <a class="project-card tile" href="Voter_turnout_low_in_Thurston county.html">
-  <img src="D7lCi-dakota-and-thurston-counties-have-the-lowest-voter-turnouts-in-the-state-.png" 
-    alt="Map of voter turnout by Nebraska county showing Thurston and Dakota in a lighter color to show lower turnout. Rural counties like Boyd in the north are dark with higher voter turnout and urban counties like Douglas and Lancaster are medium shaded with median turnout.">
-  <div class="tile-body">
-    <div class="p-title">Voter turnout low in Thurston and Dakota counties</div>
-    <div class="p-desc">November 4, 2026</div>
-    <p class="p-dek">An analysis of voter turnout results from the previous night's election.</p>
-  </div>
-</a>
-          
-    <a class="project-card" href="The Arc of Lincoln informs public on accessibility options for voters with disabilities.html">
-        <div class="p-title">The Arc of Lincoln informs public on accessibility options for voters with disabilities</div>
-        <div class="p-desc">October 8, 2026 </div>
+      <a class="project-card tile" href="Voter_turnout_low_in_Thurston county.html">
+        <img src="D7lCi-dakota-and-thurston-counties-have-the-lowest-voter-turnouts-in-the-state-.png"
+          alt="Map of voter turnout by Nebraska county showing Thurston and Dakota in a lighter color to show lower turnout. Rural counties like Boyd in the north are dark with higher voter turnout and urban counties like Douglas and Lancaster are medium shaded with median turnout.">
+        <div class="tile-body">
+          <div class="p-title">Voter turnout low in Thurston and Dakota counties</div>
+          <div class="p-desc">November 4, 2026</div>
+          <p class="p-dek">An analysis of voter turnout results from the previous night's election.</p>
+        </div>
       </a>
 
-    <a class="project-card" href="First responders receive autism awareness training in Saunders county.html">
-        <div class="p-title">First responders receive autism awareness training in Saunders county</div>
-        <div class="p-desc">May 4, 2026 </div>
+      <a class="project-card tile" href="The Arc of Lincoln informs public on accessibility options for voters with disabilities.html">
+        <img src="articleimageArcVote.jpg" alt="Seven people at The Arc of Lincoln hold purple signs reading 'I'm voting because' and 'Ready to vote.'">
+        <div class="tile-body">
+          <div class="p-title">The Arc of Lincoln informs public on accessibility options for voters with disabilities</div>
+          <div class="p-desc">October 8, 2026</div>
+        </div>
       </a>
 
-      <a class="project-card" href="Local_organizations_assist_Peoples_City_Mission_during_winter_months.html">
-        <div class="p-title">Local organizations assist People's City Mission during winter months</div>
-        <div class="p-desc">March 1, 2026</div>
+      <a class="project-card tile" href="First responders receive autism awareness training in Saunders county.html">
+        <img src="wahootraining.jpg" alt="First responders seated at tables in a wood-paneled hall at Lake Wanahoo watch a presentation.">
+        <div class="tile-body">
+          <div class="p-title">First responders receive autism awareness training in Saunders county</div>
+          <div class="p-desc">May 4, 2026</div>
+        </div>
       </a>
-          
+
+      <a class="project-card tile" href="Local_organizations_assist_Peoples_City_Mission_during_winter_months.html">
+        <img src="LLsqo-homeless-rates-dipped-in-2021-.png" alt="Bar chart of homeless counts in Lincoln, Nebraska and the United States from 2017 to 2025, showing a dip in 2021.">
+        <div class="tile-body">
+          <div class="p-title">Local organizations assist People's City Mission during winter months</div>
+          <div class="p-desc">March 1, 2026</div>
+        </div>
+      </a>
+
     </div>
   </section>
 
