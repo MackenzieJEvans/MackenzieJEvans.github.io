@@ -73,10 +73,34 @@
   p.lead { color: var(--ink); font-size: 1rem; }
   .placeholder { color: var(--muted); font-style: italic; }
 
-   .projects-grid {
-    display: grid;
-    gap: 14px;
-  }
+   /*B*/
+ .projects-grid.tiles {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+.project-card.tile {
+  padding: 0;
+  overflow: hidden;   /* clips the photo to the rounded corners */
+  display: flex;
+  flex-direction: column;
+}
+.project-card.tile img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  display: block;
+  border-bottom: 1px solid var(--border);
+}
+.project-card.tile .tile-body { padding: 14px 16px 18px; }
+.project-card.tile .p-title {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+.project-card .p-dek { color: var(--muted); font-size: 0.9rem; margin: 6px 0 0; }
+ /*B*/
+  /*A?*/
   .project-card {
     display: block;
     border: 1px solid var(--border);
@@ -103,6 +127,8 @@
 @media (max-width: 560px) {
   .project-card.thumb { grid-template-columns: 110px 1fr; gap: 14px; }
 }
+ /*A?*/
+  
   .project-card:hover { border-color: var(--accent); }
   .project-card .p-title { font-weight: 600; color: var(--ink); margin-bottom: 4px; }
   .project-card .p-desc { color: var(--muted); font-size: 0.9rem; }
@@ -164,14 +190,15 @@
    <section id="Portfolio">
     <h2>Portfolio</h2>
         <p id="no-results" class="placeholder" hidden>No articles match that search.</p>
-        <div class="projects-grid">
+        <div class="projects-grid tiles">
 
-   <a class="project-card thumb" href="Voter_turnout_low_in_Thurston county.html">
+  <a class="project-card tile" href="Voter_turnout_low_in_Thurston county.html">
   <img src="D7lCi-dakota-and-thurston-counties-have-the-lowest-voter-turnouts-in-the-state-.png" 
     alt="Map of voter turnout by Nebraska county showing Thurston and Dakota in a lighter color to show lower turnout. Rural counties like Boyd in the north are dark with higher voter turnout and urban counties like Douglas and Lancaster are medium shaded with median turnout.">
-  <div>
+  <div class="tile-body">
     <div class="p-title">Voter turnout low in Thurston and Dakota counties</div>
     <div class="p-desc">November 4, 2026</div>
+    <p class="p-dek">An analysis of voter turnout results from the previous night's election.</p>
   </div>
 </a>
           
