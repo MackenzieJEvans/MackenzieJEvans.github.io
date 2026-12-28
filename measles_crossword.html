@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nebraska Election Crossword &middot; Mackenzie Evans</title>
+<title>Measles crossword &middot; Mackenzie Evans</title>
 <meta name="description" content="A playable crossword about Nebraska counties, candidates and the 2026 midterm election.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -108,9 +108,9 @@
   </nav>
 
   <header>
-    <h1>Nebraska 2026 Midterm Election Crossword</h1>
-    <p>Counties, candidates and the 2026 midterm. Click a square or a clue to start typing; click the same square again to switch direction.</p>
-    <p>Read More: <a href="https://mackenziejevans.github.io/Voter_turnout_low_in_Thurston%20county.html" target="_blank" rel="noopener">Voter turnout low in Thurston and Dakota counties
+    <h1>Measles Crossword</h1>
+    <p>Click a square or a clue to start typing; click the same square again to switch direction.</p>
+    <p>Read More: <a href="https://mackenziejevans.github.io/What%20Nebraskans%20should%20know%20about%20the%20national%20measles%20outbreak.html" target="_blank" rel="noopener">What Nebraskans should know about the national measles outbreak
 </a></p>
 
   </header>
@@ -142,7 +142,14 @@
 const ROWS = 13, COLS = 14;
 const WORDS = [
   {n:1, d:"D", r:0, c:1, a: "MEASLES",          clue:"highly contagious, serious airborne disease, characterized by a rash, that can lead to severe complications and death"},
+  {n:2, d:"D", r:0, c:3, a: "ENDEMIC",          clue:"Measles is now ___ to the United States."},
+  {n:3, d:"D", r:0, c:10, a: "WISCONSIN",       clue:"This state had the second most deaths in 2026"},
   {n:4, d:"A", r:1, c:0, a: "PENNSYLVANIA",     clue:"This state has had the most measles deaths in 2026"},
+  {n:5, d:"D", r:1, c:7, a: "VACCINATION",      clue:"The preventative for measles"}, 
+  {n:6, d:"A", r:3, c:10, a:"CDC",              clue:"The federal department that tracks disease."},
+  {n:7, d:"A", r:4, c:3, a:"MMR",               clue:"The vaccine used to prevent measles"},
+  {n:8, d:"A", r:7, c:4, a:"TEXAS",             clue:"This state had the first measles death of 2025."},
+  {n:9, d:"A", r:10, c:5, a:"WHO",              clue:"This organization tracks disease worldwide."},
 ];
 
 const key = (r, c) => r * COLS + c;
