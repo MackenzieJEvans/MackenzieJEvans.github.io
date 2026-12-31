@@ -113,13 +113,13 @@
 
 <script>
   function showFrame(frameId) {
-    // Hide all iframes with the 'toggle-frame' class
     document.querySelectorAll('.toggle-frame').forEach(frame => {
       frame.style.display = 'none';
     });
-    // Show the selected iframe
     document.getElementById(frameId).style.display = 'block';
   }
+
+  showFrame('frame1'); // show only the first chart on load
 </script>
 
 </body>
