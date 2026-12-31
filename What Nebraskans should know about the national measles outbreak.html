@@ -164,8 +164,26 @@
 
 <p>This year, 775 people have been hospitalized for measles complications such as <a href="https://apnews.com/article/measles-outbreak-west-texas-death-rfk-41adc66641e4a56ce2b2677480031ab9">pneumonia</a>, <a href="https://www.medpagetoday.com/infectiousdisease/generalinfectiousdisease/122228">sepsis</a>, <a href="https://www.scientificamerican.com/article/south-carolina-measles-outbreak-triggering-encephalitis-brain-swelling/">brain swelling</a> and birth <a href="https://www.washingtonpost.com/health/2026/11/04/sixth-person-dies-pennsylvania-measles-outbreak/">complications</a> from measles-induced organ damage resulting in death, as of Dec. 4, according to the <a href="https://www.cdc.gov/measles/data-research/index.html">CDC</a>. The CDC has documented nearly 7000 cases so far this year, meaning more than one in 10 reported measles cases have required hospitalization.</p>
 
-<iframe title="Measles deaths increased in fall while the United States lost its measles elimination status" aria-label="Column Chart" id="datawrapper-chart-ZlRCJ" src="https://datawrapper.dwcdn.net/ZlRCJ/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="627" data-external="1"></iframe><script type="text/javascript">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>
+<div>
+  <button onclick="showFrame('frame1')">Monthly</button>
+  <button onclick="showFrame('frame2')">Weekly</button>
+</div>
 
+<iframe id="frame1" class="toggle-frame" title="Chart 1" aria-label="Column Chart" src="https://datawrapper.dwcdn.net/ZlRCJ/5/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="627" data-external="1"></iframe>
+
+<iframe id="frame2" class="toggle-frame" title="Chart 2" aria-label="Column Chart" src="https://datawrapper.dwcdn.net/MYTOu/3/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="627" data-external="1"></iframe>
+
+<script>
+  function showFrame(frameId) {
+    document.querySelectorAll('.toggle-frame').forEach(frame => {
+      frame.style.display = 'none';
+    });
+    document.getElementById(frameId).style.display = 'block';
+  }
+
+  showFrame('frame1'); // show only the first chart on load
+</script>
+    
 <h3>How the disease has spread across Nebraska and neighboring states</h3>
 
 <p>Nebraska’s kindergarten vaccination rate is higher than its neighbors’ and it has had fewer measles cases, according to state and national data.</p>
