@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Other &middot; Mackenzie Evans</title>
+<meta name="description" content="More from Mackenzie Evans.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #15151c;
+    --panel: #18181c;
+    --border: #38383c;
+    --ink: #e5e5ec;
+    --muted: #c8c8cc;
+    --accent: #e7e7ec;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.6;
+  }
+  h1, h2, h3 {
+    font-family: "Space Grotesk", "Inter", sans-serif;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  a { color: var(--ink); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
+
+  nav.topnav {
+    display: flex;
+    gap: 28px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
+  nav.topnav a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 12px 2px;
+    border-bottom: 2px solid transparent;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  nav.topnav a:hover { color: var(--ink); }
+  nav.topnav a.active { color: var(--ink); border-color: var(--ink); }
+
+  header.hero {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 48px;
+  }
+  header.hero h1 { font-size: clamp(2rem, 6vw, 2.8rem); margin: 0; letter-spacing: -0.01em; }
+  header.hero .tagline { font-size: 1.05rem; color: var(--muted); margin: 0; }
+
+  section { margin-bottom: 48px; }
+  section h2 {
+    font-size: 1.3rem;
+    margin: 0 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  p.lead { color: var(--ink); font-size: 1rem; }
+  .placeholder { color: var(--muted); font-style: italic; }
+
+  footer {
+    color: var(--muted);
+    font-size: 0.82rem;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    margin-top: 16px;
+  }
+</style>
+<script src="test.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+  <nav class="topnav">
+    <a href="index.html">About</a>
+     <a href="Articles.html">Portfolio</a>
+    <a href="other.html">Other</a>
+  </nav>
+
+  <header class="hero">
+    <h1>Title </h1>
+  </header>
+
+  <section id="body">
+    
+<p>By Mackenzie Evans</p>
+
+<script src="test.js"></script>
+    const dataCount = 5e5;
+const data = generateData(dataCount);
+option = {
+  title: {
+    text: echarts.format.addCommas(dataCount) + ' Data',
+    left: 10
+  },
+  toolbox: {
+    feature: {
+      dataZoom: {
+        yAxisIndex: false
+      },
+      saveAsImage: {
+        pixelRatio: 2
+      }
+    }
+  },
+  tooltip: {
+    trigger: 'axis',
+    axisPointer: {
+      type: 'shadow'
+    }
+  },
+  grid: {
+    bottom: 90
+  },
+  dataZoom: [
+    {
+      type: 'inside'
+    },
+    {
+      type: 'slider'
+    }
+  ],
+  xAxis: {
+    data: data.categoryData,
+    silent: false,
+    splitLine: {
+      show: false
+    },
+    splitArea: {
+      show: false
+    }
+  },
+  yAxis: {
+    splitArea: {
+      show: false
+    }
+  },
+  series: [
+    {
+      type: 'bar',
+      data: data.valueData,
+      // Set `large` for large data amount
+      large: true
+    }
+  ]
+};
+function generateData(count) {
+  let baseValue = Math.random() * 1000;
+  let time = +new Date(2011, 0, 1);
+  let smallBaseValue;
+  function next(idx) {
+    smallBaseValue =
+      idx % 30 === 0
+        ? Math.random() * 700
+        : smallBaseValue + Math.random() * 500 - 250;
+    baseValue += Math.random() * 20 - 10;
+    return Math.max(0, Math.round(baseValue + smallBaseValue) + 3000);
+  }
+  const categoryData = [];
+  const valueData = [];
+  for (let i = 0; i < count; i++) {
+    categoryData.push(
+      echarts.format.formatTime('yyyy-MM-dd\nhh:mm:ss', time, false)
+    );
+    valueData.push(next(i).toFixed(2));
+    time += 1000;
+  }
+  return {
+    categoryData: categoryData,
+    valueData: valueData
+  };
+}
+
+<body>
+  <!-- Prepare a DOM with a defined width and height for ECharts -->
+  <div id="main" style="width: 600px;height:400px;"></div>
+</body>
+  </section>
+
+  <footer>
+    &copy; <span id="year"></span> Mackenzie Evans
+  </footer>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
